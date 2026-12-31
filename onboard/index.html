@@ -537,6 +537,7 @@
 
   <form id="onboardForm">
     <!-- 1. PACKAGE -->
+    <p style="color:#cbd5e1;font-size:14px;margin:0 0 16px;">This form is for website builds. For WordPress help, form checks, list reconciliation or a local prototype, <a href="/#pricing" style="color:#6ee7b7">see all five services and prices</a>.</p>
     <div class="card">
       <div class="section-title">
         <span class="sec-badge">1</span>
@@ -557,7 +558,7 @@
           <div style="width:100%;">
             <div class="pkg-head">
               <span>Starter Single Page Website</span>
-              <span class="pkg-price" id="priceStarter">&pound;350 one time</span>
+              <span class="pkg-price" id="priceStarter">£249 one time</span>
             </div>
             <div class="pkg-desc">High converting mobile &amp; desktop single page site built with your real photos, tap to call buttons, quote form, and safe domain connection. Paid only after approval.</div>
           </div>
@@ -568,7 +569,7 @@
           <div style="width:100%;">
             <div class="pkg-head">
               <span>Full Multi Page Website <span class="tag-pop">Most Popular</span></span>
-              <span class="pkg-price" id="priceMulti">&pound;890 one time</span>
+              <span class="pkg-price" id="priceMulti">By quote</span>
             </div>
             <div class="pkg-desc">Complete multi page company website (Home, Services, Project Gallery, About, Contact) + <strong>Instant Mobile Lead Alert System permanently included FREE</strong>. Paid only after approval.</div>
           </div>
@@ -589,7 +590,7 @@
       <label class="upsell-box" id="upsellBox">
         <input type="checkbox" id="addLeadBot">
         <div>
-          <strong style="color:#fff;font-size:0.92rem;">Add Instant Mobile Lead Alert System (<span id="priceBot">+&pound;149 one time</span>)</strong>
+          <strong style="color:#fff;font-size:0.92rem;">Add Instant Mobile Lead Alert System (<span id="priceBot">By quote</span>)</strong>
           <div style="font-size:0.84rem;color:var(--muted);margin-top:2px;">Every website quote enquiry is pushed straight to your phone in 2 seconds with a 1 tap callback button so you reach customers first.</div>
         </div>
       </label>
@@ -607,7 +608,7 @@
           <div style="width:100%;">
             <div class="pkg-head">
               <span>Hands Off Managed Care &amp; Hosting Plan <span class="tag-pop">Recommended</span></span>
-              <span class="pkg-price" id="priceCare">&pound;59/mo</span>
+              <span class="pkg-price" id="priceCare">By quote</span>
             </div>
             <div class="pkg-desc">Fast hosting, SSL security, ongoing text/photo updates whenever you message us + <strong>Instant Mobile Lead Alerts active while subscribed</strong>. (6 month initial term, then cancel anytime with 100% free ownership transfer guarantee).</div>
           </div>
@@ -733,13 +734,38 @@
 
 <script>
   var PRICING = {
-    UK: { starter: '\u00a3350 one time', multi: '\u00a3890 one time', bot: '+\u00a3149 one time', care: '\u00a359/mo' },
-    US: { starter: '$449 one time', multi: '$1,090 one time', bot: '+$179 one time', care: '$69/mo' },
-    CA: { starter: 'CA$549 one time', multi: 'CA$1,290 one time', bot: '+CA$199 one time', care: 'CA$79/mo' },
-    AU: { starter: 'A$590 one time', multi: 'A$1,390 one time', bot: '+A$229 one time', care: 'A$89/mo' },
-    IE: { starter: '\u20ac395 one time', multi: '\u20ac990 one time', bot: '+\u20ac159 one time', care: '\u20ac65/mo' }
-  };
-  var currentRegion = 'UK';
+  "UK": {
+    "starter": "£249 one time",
+    "multi": "By quote",
+    "bot": "By quote",
+    "care": "By quote"
+  },
+  "US": {
+    "starter": "$316 one time",
+    "multi": "By quote",
+    "bot": "By quote",
+    "care": "By quote"
+  },
+  "CA": {
+    "starter": "CA$457 one time",
+    "multi": "By quote",
+    "bot": "By quote",
+    "care": "By quote"
+  },
+  "AU": {
+    "starter": "A$488 one time",
+    "multi": "By quote",
+    "bot": "By quote",
+    "care": "By quote"
+  },
+  "IE": {
+    "starter": "€299 one time",
+    "multi": "By quote",
+    "bot": "By quote",
+    "care": "By quote"
+  }
+};
+var currentRegion = 'UK';
 
   // Interactive 3D spotlight tracking on selectable cards
   document.querySelectorAll('.radio-card').forEach(function(card) {

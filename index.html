@@ -45,12 +45,34 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,4.5vw,56px);line-
 .pillBtn{background:#0d1424;color:var(--mu);border:1px solid var(--bd);padding:7px 14px;border-radius:99px;font-weight:700;font-size:12px;cursor:pointer}
 .pillBtn.act{background:var(--ac);color:#032b1c;border-color:var(--ac)}
 @media(max-width:920px){.hero,.bento{grid-template-columns:1fr}.iPh{position:relative;width:100%;margin-top:14px}.stage{padding:0}.nlinks{display:none}}
+    #pricing {--fee-accent:#6ee7b7;--fee-line:rgba(148,163,184,.35);--fee-muted:#b4c3d6;scroll-margin-top:72px}
+
+    .fee-heading {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;margin-bottom:24px}
+    .fee-heading h2 {margin:0}
+    .fee-bar {display:flex;flex-wrap:wrap;gap:5px}
+    .fee-bar button {font-size:13px;line-height:1.2;font-family:inherit;font-weight:600;cursor:pointer;min-height:40px;padding:8px 13px;border:1px solid var(--fee-line);border-radius:5px;background:transparent;color:inherit}
+    .fee-bar button[aria-pressed="true"] {background:var(--fee-accent);color:#0c1416;border-color:var(--fee-accent)}
+    .fee-bar button:focus-visible,.fee-link:focus-visible {outline:2px solid currentColor;outline-offset:4px}
+    .fee-list {margin:0;padding:0;list-style:none;border-top:1px solid var(--fee-line)}
+    .fee-list li {display:grid;grid-template-columns: minmax(0,1.05fr) minmax(0,1.85fr) auto;align-items:center;gap:24px;border-bottom:1px solid var(--fee-line);padding:24px 0}
+    .fee-list h3 {margin:0;font:inherit;font-size:1.13rem;line-height:1.3;font-weight:650;letter-spacing:-.01em}
+    .fee-list p,.fee-note {margin:0;color:var(--fee-muted);font-size:.94rem;line-height:1.55}
+    .fee-amount {font-size:clamp(1.35rem,2.1vw,1.8rem);font-weight:650;text-align:right;font-variant-numeric:tabular-nums;color:var(--fee-accent);min-width:6ch;line-height:1.25}
+    .fee-note {margin-top:19px}
+    .fee-link {color:inherit;text-underline-offset:4px;font-weight:600}
+    @media(max-width:740px) {
+      .fee-bar button {font-size:12px;padding:7px 10px}
+      .fee-list li {grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:18px 0}
+      .fee-list p {grid-column:1/-1}
+      .fee-amount {grid-row:1;grid-column:2;min-width:0}
+    }
 </style></head><body><canvas id="bg3d"></canvas><div class="wrap">
 <nav>
   <div class="brand"><span class="dot"></span>Dominik Studio</div>
   <div class="nlinks"><a href="#compare">Before &amp; After</a><a href="#process">How It Works</a><a href="#trades">Trades</a><a href="#pricing">Pricing</a></div>
   <a href="#pricing" class="btn" style="padding:8px 14px;font-size:12px">Zero Upfront Pricing</a>
 </nav>
+<main>
 <section class="hero">
   <div>
     <span class="tag">&#9889; Custom Trade Websites &amp; Instant Lead Systems</span>
@@ -58,7 +80,7 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,4.5vw,56px);line-
     <p class="sub">Homeowners search on their phone and ring the contractor who looks reliable and effortless to contact. Every site is tailored using your real work photos, 1 tap call buttons, and instant phone quote alerts.</p>
     <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:8px">Sent a personal preview link by Dominik? Open your company build:</div>
     <form class="fbox" onsubmit="return openSlug(event)">
-      <input id="slugIn" placeholder="Enter your business name...">
+      <input aria-label="Business name" id="slugIn" placeholder="Enter your business name...">
       <button class="btn" type="submit">Open Preview &rarr;</button>
     </form>
     <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:18px;font-size:12px;color:var(--mu)"><span>&#10003; <b style="color:#e2e8f0">0 Upfront</b> Payment</span><span>&#10003; <b style="color:#e2e8f0">48 to 72h</b> Hand Delivery</span><span>&#10003; <b style="color:#e2e8f0">100% Yours</b> Once Live</span></div>
@@ -123,18 +145,48 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,4.5vw,56px);line-
     <div class="tcard"><div class="timg" style="background-image:url('https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=650&q=82')"></div><div style="padding:18px"><b>Detailing, Solar &amp; Heating</b><p style="color:var(--mu);font-size:13px;margin:6px 0 0">Sleek dark and modern builds for ceramic coating, solar installers, plumbers, and electricians.</p></div></div>
   </div>
 </section>
-<section class="sec" id="pricing">
-  <div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:14px">
-    <div><h2 class="h2">Straightforward pricing. Nothing upfront.</h2><p style="color:var(--mu);margin:0">One extra local job pays for your website several times over.</p></div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap" id="curBar"></div>
+<section class="sec" id="pricing" aria-labelledby="fees-title">
+  <div class="fee-heading">
+    <h2 id="fees-title" class="h2">Five services. Fixed prices.</h2>
+    <div id="curBar" class="fee-bar" role="group" aria-label="Price currency">
+      <button type="button" data-currency="EUR" aria-pressed="true">EUR</button>
+      <button type="button" data-currency="GBP" aria-pressed="false">GBP</button>
+      <button type="button" data-currency="USD" aria-pressed="false">USD</button>
+      <button type="button" data-currency="CAD" aria-pressed="false">CAD</button>
+      <button type="button" data-currency="AUD" aria-pressed="false">AUD</button>
+    </div>
   </div>
-  <div class="pgrid">
-    <div class="card"><div style="color:#6ee7b7;font-size:12px;font-weight:800">SINGLE PAGE SETUP</div><div style="font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;margin:8px 0" id="p1">&pound;350</div><p style="color:var(--mu);font-size:13.5px;line-height:1.6">Flat payment &bull; 100% yours once live. Custom mobile friendly layout with your real photos, reviews, tap to call header, and fast quote form.</p></div>
-    <div class="card" style="border-color:rgba(16,185,129,0.55);background:linear-gradient(180deg,rgba(16,185,129,0.09),rgba(11,16,27,0.85))"><div style="display:flex;justify-content:space-between;align-items:center"><span style="color:#fbbf24;font-size:12px;font-weight:800">FULL MULTI PAGE SITE</span><span style="background:#10b981;color:#032b1c;font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px">MOST POPULAR</span></div><div style="font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;margin:8px 0" id="p2">&pound;890</div><p style="color:var(--mu);font-size:13.5px;line-height:1.6">Dedicated subpages for your services, project gallery, and local Google SEO, plus our Instant Mobile Lead Alert system included free.</p></div>
-    <div class="card"><div style="color:#38bdf8;font-size:12px;font-weight:800">MANAGED CARE PLAN</div><div style="font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;margin:8px 0" id="p3">&pound;59<span style="font-size:15px;color:var(--mu)">/mo</span></div><p style="color:var(--mu);font-size:13.5px;line-height:1.6">High speed hosting, SSL, ongoing photo &amp; text updates handled for you, Instant Mobile Lead Alerts included, and full ownership guarantee.</p></div>
-  </div>
+  <ul class="fee-list" aria-live="polite">
+    <li>
+      <h3>WordPress help</h3>
+      <p>Get step-by-step help with a specific change in the WordPress editor.</p>
+      <strong class="fee-amount" data-fee="wordpress">€59</strong>
+    </li>
+    <li>
+      <h3>Form check</h3>
+      <p>Find out which fields could trip visitors up and get a short report with fixes.</p>
+      <strong class="fee-amount" data-fee="form">€79</strong>
+    </li>
+    <li>
+      <h3>List reconciliation</h3>
+      <p>Compare two lists and see which entries match, differ or are missing.</p>
+      <strong class="fee-amount" data-fee="lists">€149</strong>
+    </li>
+    <li>
+      <h3>Single-page website</h3>
+      <p>Put your services, work examples and a clear way to get in touch on one responsive page.</p>
+      <strong class="fee-amount" data-fee="site">€299</strong>
+    </li>
+    <li>
+      <h3>Local prototype</h3>
+      <p>Try a working version of one workflow on your own computer before you commit to a wider rollout.</p>
+      <strong class="fee-amount" data-fee="prototype">€399</strong>
+    </li>
+  </ul>
+  <p class="fee-note">Each price covers one service. We agree the scope with you before work starts. <a class="fee-link" href="https://croftwebstudio.com/#fees">Enquire with Croft Web Studio</a></p>
 </section>
-<footer style="padding:32px 0 48px;border-top:1px solid var(--bd);color:#64748b;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+</main>
+<footer <footer style="padding:32px 0 48px;border-top:1px solid var(--bd);color:#64748b;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
   <span>Dominik Studio &bull; Custom Websites &amp; Instant Lead Systems for Local Trades</span><span>UK &bull; Ireland &bull; USA &bull; Canada &bull; Australia</span>
 </footer></div>
 <script id="stJs">
@@ -161,8 +213,64 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,4.5vw,56px);line-
 function setWipe(v){var w=document.getElementById('wipeBox');if(w)w.style.setProperty('--pos',v+'%');}
 function openSlug(e){e.preventDefault();var v=(document.getElementById('slugIn').value||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');if(v)location.href='/'+v+'/';return false;}
 function pulsePhone(){var p=document.getElementById('phoneCard');window.scrollTo({top:0,behavior:'smooth'});setTimeout(function(){p.classList.add('pop');setTimeout(function(){p.classList.remove('pop');},1500);},420);}
-var PR={UK:['UK','£350','£890','£59'],US:['USA','$449','$1090','$69'],CA:['Canada','CA$549','CA$1290','CA$79'],AU:['Australia','A$590','A$1390','A$89'],IE:['Ireland','€395','€990','€65']};
-function setCur(k){var a=PR[k]||PR.UK;document.getElementById('p1').textContent=a[1];document.getElementById('p2').textContent=a[2];document.getElementById('p3').innerHTML=a[3]+'<span style="font-size:15px;color:#94a3b8">/mo</span>';document.getElementById('curBar').innerHTML=Object.keys(PR).map(function(c){return '<button class="pillBtn '+(c===k?'act':'')+'" onclick="setCur(\''+c+'\')">'+PR[c][0]+'</button>';}).join('');}
-var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
-setCur(tz.indexOf('Australia')>-1?'AU':tz.indexOf('Toronto')>-1||tz.indexOf('Vancouver')>-1?'CA':tz.indexOf('Dublin')>-1?'IE':tz.indexOf('America')>-1?'US':'UK');
+// Fixed prices in whole currency units. ECB euro reference rates, 31 December 2026.
+(function () {
+  const fees = {
+    "EUR": {
+      "wordpress": "€59",
+      "form": "€79",
+      "lists": "€149",
+      "site": "€299",
+      "prototype": "€399"
+    },
+    "GBP": {
+      "wordpress": "£49",
+      "form": "£66",
+      "lists": "£124",
+      "site": "£249",
+      "prototype": "£332"
+    },
+    "USD": {
+      "wordpress": "$62",
+      "form": "$84",
+      "lists": "$158",
+      "site": "$316",
+      "prototype": "$422"
+    },
+    "CAD": {
+      "wordpress": "CA$90",
+      "form": "CA$121",
+      "lists": "CA$228",
+      "site": "CA$457",
+      "prototype": "CA$610"
+    },
+    "AUD": {
+      "wordpress": "A$96",
+      "form": "A$129",
+      "lists": "A$243",
+      "site": "A$488",
+      "prototype": "A$652"
+    }
+  };
+  const buttons = document.querySelectorAll('#curBar [data-currency]');
+  function showFees(currency) {
+    document.querySelectorAll('[data-fee]').forEach(function (item) {
+      item.textContent = fees[currency][item.dataset.fee];
+    });
+    buttons.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.currency === currency));
+    });
+  }
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () { showFees(btn.dataset.currency); });
+  });
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  const locale = navigator.language || '';
+  if (['Europe/London', 'Europe/Belfast', 'Europe/Guernsey', 'Europe/Isle_of_Man', 'Europe/Jersey'].includes(zone)) showFees('GBP');
+  else if (zone.startsWith('Australia/')) showFees('AUD');
+  else if (zone.startsWith('America/')) {
+    const canada = /^..-CA$/i.test(locale) || /^America\/(Toronto|Montreal|Vancouver|Halifax|Edmonton|Winnipeg|St_Johns|Regina|Calgary|Whitehorse|Yellowknife|Iqaluit)$/.test(zone);
+    showFees(canada ? 'CAD' : 'USD');
+  }
+})();
 </script><div style="text-align:center;padding:22px 16px;font-family:sans-serif;font-size:13px;color:#94a3b8;background:#070b14;border-top:1px solid rgba(255,255,255,0.08);">Dominik Studio is a brand of Croft Web Studio (Dominik Gross) &middot; <a href="/legal/#imprint" style="color:#cbd5e1;text-decoration:underline;">Legal Notice (Impressum)</a> &middot; <a href="/legal/#privacy" style="color:#cbd5e1;text-decoration:underline;">Privacy Policy</a> &middot; <a href="/legal/#terms" style="color:#cbd5e1;text-decoration:underline;">B2B Terms</a> &middot; <a href="/onboard/" style="color:#60a5fa;text-decoration:underline;">Client Onboarding</a></div></body></html>
